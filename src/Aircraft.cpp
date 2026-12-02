@@ -1,5 +1,7 @@
 #include "Aircraft.hpp"
 
+#include <stdexcept>
+
 Aircraft::Aircraft(std::string registration, std::string model, double cruiseSpeed,
                    double burnRate, double efficiency, double maxWeight, bool midFlightRefuel,
                    FuelSystem fuelSystem)
@@ -22,6 +24,7 @@ bool Aircraft::canRefuel() const { return midFlightRefuel; }
 
 double Aircraft::fuelBurn(double distance, const Weather& weather, double heading) const {
     const double groundSpeed = cruiseSpeed - weather.headwind(heading);
+    if (groundSpeed <= 0) throw std::domain_error("headwind is equal to or above cruise speed");
     const double hours = distance / groundSpeed;
     return hours * burnRate;
 }

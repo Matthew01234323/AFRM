@@ -1,0 +1,11 @@
+id,category,expected_status,actual_status,expected_required_kg,actual_required_kg,result,notes
+A01,acceptance,VALID,VALID,710.82,710.82,PASS,
+A02,acceptance,VALID,VALID,10853.66,10853.66,PASS,
+A03,acceptance,VALID,VALID,9285.71,9285.71,PASS,
+A04,acceptance,VALID,VALID,2102.99,2102.99,PASS,
+A05,acceptance,NOT VALID,NOT VALID,3521.64,3521.64,PASS,
+A06,acceptance,VALID,VALID,1007.50,1007.50,PASS,
+A07,acceptance,NOT VALID,NOT VALID,28320.44,28320.44,PASS,
+A08,acceptance,VALID,VALID,10562.95,10562.95,PASS,
+A09,acceptance,VALID,VALID,4473.52,4473.52,PASS,
+A10,acceptance,VALID,VALID,4875.00,4875.00,PASS,

@@ -1,5 +1,6 @@
 #include <cmath>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -56,6 +57,15 @@ void testFuelCalculations(Checker& c) {
     c.check(near(range4, 2661.90), "UT-08b", "SIM-004 max range = 2661.90 nm", show(range4));
 }
 
+bool refused(const FlightPlan& plan) {
+    try {
+        plan.requiredFuel();
+        return false;
+    } catch (const std::domain_error&) {
+        return true;
+    }
+}
+
 void testGroundSpeed(Checker& c) {
     std::vector<Aircraft> presets = loadFleet();
     Aircraft sim2 = preset(presets, "SIM-002");
@@ -66,14 +76,12 @@ void testGroundSpeed(Checker& c) {
             "SIM-002, 500 nm, 250 kt headwind: trip fuel = 13000.00 kg", show(trip));
 
     FlightPlan equal(sim2, Route(500, 90), Weather(275, 90, 15));
-    c.check(std::isfinite(equal.requiredFuel()), "UT-04b",
-            "SIM-002, 500 nm, 275 kt headwind: required fuel is a finite number",
-            show(equal.requiredFuel()));
+    c.check(refused(equal), "UT-04b",
+            "SIM-002, 500 nm, 275 kt headwind: fuel calculation is refused with an error");
 
     FlightPlan stronger(sim2, Route(500, 90), Weather(300, 90, 15));
-    c.check(stronger.requiredFuel() > 0, "UT-04c",
-            "SIM-002, 500 nm, 300 kt headwind: required fuel is above 0 kg",
-            show(stronger.requiredFuel()));
+    c.check(refused(stronger), "UT-04c",
+            "SIM-002, 500 nm, 300 kt headwind: fuel calculation is refused with an error");
     c.check(!stronger.validate(), "UT-04d",
             "SIM-002, 500 nm, 300 kt headwind, 5000 kg on board: plan is NOT VALID", "VALID");
 }

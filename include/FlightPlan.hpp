@@ -8,7 +8,7 @@ public:
     FlightPlan(const Aircraft& aircraft, Route route, Weather weather);
 
     double requiredFuel() const;  // trip + contingency + reserve
-    bool validate() const;        // enough fuel, or the aircraft can refuel in the air
+    bool validate() const;
 
 private:
     const Aircraft& aircraft;

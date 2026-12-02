@@ -1,15 +1,17 @@
 #include "FuelTank.hpp"
 
+#include <cmath>
+
 FuelTank::FuelTank(std::string id, double capacity) : id(id), capacity(capacity), level(0) {}
 
 bool FuelTank::addFuel(double amount) {
-    if (amount < 0 || level + amount > capacity) return false;
+    if (!std::isfinite(amount) || amount < 0 || level + amount > capacity) return false;
     level += amount;
     return true;
 }
 
 bool FuelTank::removeFuel(double amount) {
-    if (amount < 0 || amount > level) return false;
+    if (!std::isfinite(amount) || amount < 0 || amount > level) return false;
     level -= amount;
     return true;
 }

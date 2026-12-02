@@ -1,5 +1,6 @@
 // AFRM - Aircraft Fuel and Range Management prototype
 // Simulated data only, NOT for operational use.
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -16,6 +17,10 @@ double readNumber(const std::string& prompt, double min, double max) {
     while (true) {
         std::cout << prompt << " (" << min << " - " << max << "): ";
         if (std::cin >> value && inRange(value, min, max)) return value;
+        if (std::cin.eof()) {
+            std::cout << "\nInput ended - AFRM closed.\n";
+            std::exit(0);
+        }
         std::cout << "  Please enter a number between " << min << " and " << max << ".\n";
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');

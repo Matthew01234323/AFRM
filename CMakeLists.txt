@@ -21,7 +21,7 @@ target_compile_options(afrm_core PUBLIC -Wall -Wextra -Wpedantic)
 add_executable(afrm src/main.cpp)
 target_link_libraries(afrm PRIVATE afrm_core)
 
-foreach(name unit_tests integration_tests test_runner generate_cases make_graphs)
+foreach(name unit_tests integration_tests test_runner generate_cases make_graphs results_charts)
     add_executable(afrm_${name} tests/${name}.cpp)
     target_link_libraries(afrm_${name} PRIVATE afrm_core $<$<PLATFORM_ID:Windows>:psapi>)
 endforeach()

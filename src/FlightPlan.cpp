@@ -1,5 +1,7 @@
 #include "FlightPlan.hpp"
 
+#include <stdexcept>
+
 #include "FuelCalculator.hpp"
 
 FlightPlan::FlightPlan(const Aircraft& aircraft, Route route, Weather weather)
@@ -14,6 +16,9 @@ double FlightPlan::requiredFuel() const {
 }
 
 bool FlightPlan::validate() const {
-    if (plannedFuel >= requiredFuel()) return true;
-    return aircraft.canRefuel();
+    try {
+        return plannedFuel >= requiredFuel();
+    } catch (const std::domain_error&) {
+        return false;
+    }
 }
