@@ -1,0 +1,11 @@
+id,category,aircraft,distance,heading,wind_speed,wind_dir,temperature,tank_fuel,expected_required_kg,expected_low_tank,expected_status
+A01,acceptance,2,150,45,10,60,12,2000,710.82,,VALID
+A02,acceptance,1,1500,270,40,270,-20,4600;9500;4600,10853.66,,VALID
+A03,acceptance,1,1500,270,40,90,-20,3000;6000;3000,9285.71,,VALID
+A04,acceptance,4,800,0,30,90,5,3000,2102.99,,VALID
+A05,acceptance,2,1200,180,20,200,15,2500,3521.64,,NOT VALID
+A06,acceptance,2,275,90,0,0,15,1007.50,1007.50,,VALID
+A07,acceptance,3,3000,90,25,60,-10,6000;8000;8000;6000,28320.44,,NOT VALID
+A08,acceptance,3,1000,90,25,60,-10,6000;8000;8000;6000,10562.95,,VALID
+A09,acceptance,4,2000,135,15,315,0,6000,4473.52,,VALID
+A10,acceptance,2,500,0,200,0,15,5000,4875.00,,VALID

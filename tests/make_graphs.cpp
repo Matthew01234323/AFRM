@@ -62,7 +62,7 @@ std::string latestResults(const std::string& folder) {
     if (!fs::exists(folder)) return latest;
     for (const auto& entry : fs::directory_iterator(folder)) {
         std::string name = entry.path().filename().string();
-        if (name.rfind("test_results_", 0) == 0 && entry.path().extension() == ".csv") {
+        if (name.rfind("test_flights_results_", 0) == 0 && entry.path().extension() == ".csv") {
             if (latest.empty() || entry.path().string() > latest) latest = entry.path().string();
         }
     }

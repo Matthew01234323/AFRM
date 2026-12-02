@@ -14,5 +14,5 @@ if errorlevel 1 (
     exit /b 1
 )
 
-build\afrm_graphs.exe data\test_flights.csv results
+build\afrm_make_graphs.exe data\test_flights.csv results
 pause
