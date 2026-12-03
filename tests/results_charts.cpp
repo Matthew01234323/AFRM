@@ -47,18 +47,23 @@ std::string latest(const std::string& folder, const std::string& prefix) {
     return found;
 }
 
-std::string barChart(const std::string& title, const std::string& xLabel,
-                     const std::map<std::string, int>& counts) {
+std::string barChart(const std::string& title, const std::string& xLabel, const std::string& yLabel,
+                     const std::vector<std::pair<std::string, double>>& bars) {
     std::string labels, values;
-    int highest = 1;
-    for (const auto& [label, count] : counts) {
+    double highest = 1;
+    for (const auto& [label, value] : bars) {
         labels += (labels.empty() ? "\"" : ", \"") + label + "\"";
-        values += (values.empty() ? "" : ", ") + std::to_string(count);
-        highest = std::max(highest, count);
+        values += (values.empty() ? "" : ", ") + std::to_string(static_cast<long>(value + 0.5));
+        highest = std::max(highest, value);
     }
-    return "```mermaid\nxychart-beta\n    title \"" + title + "\"\n    x-axis \"" + xLabel +
-           "\" [" + labels + "]\n    y-axis \"Failed tests\" 0 --> " +
-           std::to_string(highest + highest / 10 + 1) + "\n    bar [" + values + "]\n```\n";
+    return "```mermaid\n%%{init: {\"themeVariables\": {\"xyChart\": {\"backgroundColor\": \"#ffffff\"}}}}%%\n"
+           "xychart-beta\n    title \"" + title + "\"\n    x-axis \"" + xLabel + "\" [" + labels +
+           "]\n    y-axis \"" + yLabel + "\" 0 --> " + std::to_string(static_cast<long>(highest * 1.1) + 1) +
+           "\n    bar [" + values + "]\n```\n";
+}
+
+std::vector<std::pair<std::string, double>> toBars(const std::map<std::string, int>& counts) {
+    return {counts.begin(), counts.end()};
 }
 
 int main(int argc, char* argv[]) {
@@ -97,12 +102,32 @@ int main(int argc, char* argv[]) {
     std::ofstream out(folder + "/charts.md");
     out << "# AFRM test results\n\n" << summary << ".\n\n"
         << "## Figure X: Failed tests by cause\n\n"
-        << barChart("Failed tests by cause (" + summary + ")", "Cause", byCause)
+        << barChart("Failed tests by cause (" + summary + ")", "Cause", "Failed tests", toBars(byCause))
         << "\nP1 required fuel positive, P2 required = trip x 1.05 + reserve, P3 more distance needs "
            "more fuel, P4 headwind adds fuel, P5 heading +360 gives same result, P6 VALID only when "
            "fuel on board >= required.\n\n"
         << "## Figure Y: Failed tests by aircraft preset\n\n"
-        << barChart("Failed tests by aircraft preset", "Aircraft preset", byAircraft);
+        << barChart("Failed tests by aircraft preset", "Aircraft preset", "Failed tests", toBars(byAircraft));
+
+    std::map<long, std::pair<double, double>> cpuBySize;
+    for (const Row& r : readCsv(folder + "/run_history.csv")) {
+        if (r.count("cpu_ms") && r.count("time_ms")) {
+            cpuBySize[std::stol(r.at("total"))] = {std::stod(r.at("cpu_ms")), std::stod(r.at("time_ms"))};
+        }
+    }
+    if (!cpuBySize.empty()) {
+        std::vector<std::pair<std::string, double>> cpuBars;
+        std::string table = "| Flights tested | CPU time (ms) | Wall time (ms) | CPU usage (% of one core) |\n|---|---|---|---|\n";
+        for (const auto& [size, times] : cpuBySize) {
+            cpuBars.push_back({std::to_string(size), times.first});
+            table += "| " + std::to_string(size) + " | " + std::to_string(static_cast<long>(times.first + 0.5)) +
+                     " | " + std::to_string(static_cast<long>(times.second + 0.5)) + " | " +
+                     std::to_string(static_cast<long>(times.first / times.second * 100 + 0.5)) + "% |\n";
+        }
+        out << "\n## Figure Z: CPU time by number of flights tested\n\n"
+            << barChart("CPU time by number of flights tested", "Flights tested", "CPU time (ms)", cpuBars)
+            << "\n" << table;
+    }
 
     std::cout << summary << "\nCharts saved to " << folder << "/charts.md\n";
     return 0;

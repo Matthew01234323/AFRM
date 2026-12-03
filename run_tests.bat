@@ -16,7 +16,7 @@ build\afrm_test_runner.exe data\generated_flights.csv results || if /i not "%1"=
 
 echo.
 echo ===== Stage 3: System =====
-powershell -ExecutionPolicy Bypass -File tests\system\run_system_tests.ps1 || if /i not "%1"=="all" goto stopped
+build\afrm_form_tests.exe || if /i not "%1"=="all" goto stopped
 
 echo.
 echo ===== Stage 4: Acceptance =====
