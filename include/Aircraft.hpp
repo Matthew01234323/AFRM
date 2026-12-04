@@ -15,6 +15,8 @@ public:
     const FuelSystem& getFuelSystem() const;
     double getEfficiency() const;
     double getBurnRate() const;
+    double getCruiseSpeed() const;
+    double getMaxWeight() const;
     bool canRefuel() const;
 
     // Fuel to fly a distance (nm) on a heading in this weather, before efficiency.

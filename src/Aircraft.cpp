@@ -20,6 +20,8 @@ FuelSystem& Aircraft::getFuelSystem() { return fuelSystem; }
 const FuelSystem& Aircraft::getFuelSystem() const { return fuelSystem; }
 double Aircraft::getEfficiency() const { return efficiency; }
 double Aircraft::getBurnRate() const { return burnRate; }
+double Aircraft::getCruiseSpeed() const { return cruiseSpeed; }
+double Aircraft::getMaxWeight() const { return maxWeight; }
 bool Aircraft::canRefuel() const { return midFlightRefuel; }
 
 double Aircraft::fuelBurn(double distance, const Weather& weather, double heading) const {
